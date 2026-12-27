@@ -1,0 +1,38 @@
+/* A saturated title block and connected tonal surfaces. */
+header { background:var(--accent); color:var(--on-primary); border-radius:50px 50px 18px 18px }
+.mark,.spark { color:var(--tertiary-container); fill:currentColor }
+.orbit path { opacity:.12 }
+.page-heading .orbit path { opacity:.07 }
+.page-number { color:var(--on-primary-container); background:var(--primary-container); border-radius:50px 50px 18px 50px }
+.event-card,.event-summary { background:var(--surface); border-radius:14px }
+.layout-compact .event-card:first-child { border-top-left-radius:38px; border-top-right-radius:38px }
+.layout-compact .event-card:last-child { border-bottom-left-radius:38px; border-bottom-right-radius:38px }
+.layout-poster .event-card { border-radius:44px 16px 60px 16px }
+.layout-grid .event-card:nth-child(odd) { border-radius:36px 14px 14px 36px }
+.layout-grid .event-card:nth-child(even) { border-radius:14px 36px 36px 14px }
+.event-number { background:var(--accent); color:var(--on-primary); border-radius:40px }
+.event-number:has(+ .abbreviation) { border-radius:40px 9px 9px 40px }
+.abbreviation { background:var(--secondary-container); color:var(--on-secondary-container); border-radius:9px 40px 40px 9px }
+.abbreviation:first-child { border-radius:40px }
+.tag { background:var(--tag); color:var(--tag-text); border-radius:40px }
+.tag::before { content:""; flex:none; width:.43em; height:.43em; border-radius:50%; background:currentColor }
+.status-postponed,.status-rescheduled,.status-movedOnline { background:var(--tertiary-container); color:var(--on-tertiary-container) }
+.status-cancelled { background:var(--surface-high); color:var(--muted); text-decoration:line-through }
+.note { color:var(--note) }
+.field .icon { color:var(--accent) }
+.dates { font-weight:600 }
+.separator,.venue,.organizer,.source-note,.field-label,.poster-placeholder { color:var(--muted); font-weight:400 }
+.organizer img { background:var(--surface-low) }
+.hints,.source-panel { background:var(--primary-container); color:var(--on-primary-container); border-radius:16px 16px 44px 44px }
+.hints .icon { padding:12px; border-radius:50%; color:var(--on-primary); background:var(--accent) }
+.hints p:first-child { font-weight:bold }
+
+/* The cover controls all detail accents through the same palette. */
+.page-heading .event-number { background:var(--on-primary); color:var(--accent) }
+.page-heading .abbreviation { background:var(--tertiary-container); color:var(--on-tertiary-container) }
+.summary-copy .icon { margin:0; padding:12px; border-radius:18px; background:var(--primary-container); color:var(--on-primary-container) }
+.summary-copy .field:nth-child(2) .icon { border-radius:50%; background:var(--tertiary-container); color:var(--on-tertiary-container) }
+.detail-organizer { padding-top:20px; border-top:1px solid var(--outline); color:var(--text) }
+.introduction-panel { background:var(--surface-low); border-radius:16px }
+.introduction-label svg { color:var(--accent) }
+.intro-type { border-radius:22px; background:var(--secondary-container); color:var(--on-secondary-container) }

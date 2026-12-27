@@ -1,0 +1,26 @@
+<style>
+:root {
+  /* Keep the original swatch separate from the contrast-adjusted accent. */
+  --primary:{{ theme.palette.seed }};
+  --accent:{{ theme.palette.primary }};
+  --on-primary:{{ theme.palette.on_primary }};
+  --primary-container:{{ theme.palette.primary_container }};
+  --on-primary-container:{{ theme.palette.on_primary_container }};
+  --secondary-container:{{ theme.palette.secondary_container }};
+  --on-secondary-container:{{ theme.palette.on_secondary_container }};
+  --tertiary-container:{{ theme.palette.tertiary_container }};
+  --on-tertiary-container:{{ theme.palette.on_tertiary_container }};
+  --background:{{ theme.palette.background }};
+  --surface:{{ theme.palette.surface }};
+  --surface-low:{{ theme.palette.surface_low }};
+  --surface-high:{{ theme.palette.surface_high }};
+  --text:{{ theme.palette.text }};
+  --muted:{{ theme.palette.muted }};
+  --outline:{{ theme.palette.outline }};
+  --tag:{{ theme.palette.tag }};
+  --tag-text:{{ theme.palette.tag_text }};
+  --note:{{ theme.palette.note }};
+}
+</style>
+<link rel="stylesheet" href="{{ asset('layout.css') }}">
+<link rel="stylesheet" href="{{ asset('material.css') }}">

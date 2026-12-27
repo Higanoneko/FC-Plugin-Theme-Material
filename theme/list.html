@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="{{ theme.mode }}">
+<head><meta charset="utf-8">{% include '_head.html' %}</head>
+<body>
+<header class="query-info">
+  <div class="scope">
+    <div class="headline">
+      {% include '_mark.html' %}
+      <h1>展会日历</h1>
+      {% if query.matched_total|default(query.total) > query.total %}
+      <span class="total">匹配 {{ query.matched_total }} 场，按上限收录前 {{ query.total }} 场</span>
+      {% else %}
+      <span class="total">共 {{ query.total }} 场</span>
+      {% endif %}
+    </div>
+    <div class="query-range">{{ query.display_range|default(query.range) }}</div>
+  </div>
+  {% include '_defs.html' %}
+  <div class="page-number"><strong>{{ query.page }}</strong> / {{ query.pages }} 页</div>
+</header>
+<main class="event-list layout-{{ query.layout|default('compact') }}">
+{% for event in query.events %}
+  <article class="event-card">
+    <div class="card-info">
+      <div class="meta">
+        <span class="event-number">{% if event.code|default('') %}{{ event.code }}{% else %}fc{{ event.number }}{% endif %}</span>
+        {% if event.abbreviation|default('') %}<span class="abbreviation">{{ event.abbreviation }}</span>{% endif %}
+        <span class="tag status-{{ event.status }}">{{ event.status_label }}</span>
+      </div>
+      <h2>{% if event.original_name is defined and event.organizer_logo %}<img class="brand-mark" src="{{ event.organizer_logo.url }}" alt="" width="36" height="36">{% endif %}{{ event.name }}</h2>
+      <div class="event-fields">
+        <div class="field">
+          {% include '_calendar.html' %}
+          <div>{% if event.schedule_note|default('') %}<span class="note">{{ event.schedule_note }}</span>{% else %}{% include '_dates.html' %}{% endif %}</div>
+        </div>
+        <div class="field">
+          {% include '_place.html' %}
+          <div><strong>{{ event.region }}</strong>{% if event.address != '地址未明确' and event.address != event.region %}<span class="venue">{{ event.address }}</span>{% endif %}</div>
+        </div>
+      </div>
+      {% if event.organization_name and event.original_name is not defined %}
+      <div class="organizer">
+        {% if event.organizer_logo %}<img src="{{ event.organizer_logo.url }}" alt="" width="30" height="30">{% endif %}
+        <span>{{ event.organization_name }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% include '_poster.html' %}
+  </article>
+{% endfor %}
+</main>
+<footer>
+  {% if query.hints|default([]) %}
+  <div class="hints">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h9q8 0 8 8"/></svg>
+    <div>{% for hint in query.hints %}<p>{{ hint }}</p>{% endfor %}</div>
+  </div>
+  {% endif %}
+  <div class="source-note">FurryCons　·　https://www.furrycons.cn{% if query.fetched_at|default('') %}　·　数据获取于 {{ query.fetched_at }}{% endif %}</div>
+</footer>
+</body>
+</html>
