@@ -4,6 +4,8 @@ body {
   overflow-wrap:anywhere; color:var(--text); background:var(--background)
 }
 h1,h2,p { margin:0 }
+h1,h2,.section-eyebrow,.event-number,.page-number strong { font-weight:var(--fec-emphasis,700) }
+.field strong,.source-panel strong,.tag,.abbreviation,.total { font-weight:var(--fec-regular,700) }
 h1,h2 { line-height:1.28; text-wrap:balance }
 h1 { font-size:54px }
 h2 { margin:12px 0 15px; font-size:37px }
@@ -19,10 +21,13 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 .scope { min-width:0 }
 .headline,.meta,.introduction-label,.source-panel { flex-wrap:wrap }
 .mark { flex:none; width:80px; height:80px }
-.total { font-size:24px; font-weight:bold }
+.total { font-size:24px }
 .query-range { font-size:25px; margin:10px 0 0 5px }
-.page-number { font-size:25px; padding:8px 24px 14px; line-height:1.2; white-space:nowrap }
-.page-number strong { font-size:50px; vertical-align:-3px }
+.page-number {
+  display:flex; flex:none; align-items:center; gap:10px;
+  font-size:25px; padding:11px 24px; line-height:1.2; white-space:nowrap
+}
+.page-number strong { font-size:50px }
 
 .event-list { display:grid; gap:9px; grid-template-columns:minmax(0,1fr) }
 .event-card,.event-summary {
@@ -32,26 +37,25 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 }
 .card-info,.summary-copy { position:relative; z-index:3; min-width:0; width:58% }
 .meta { gap:7px 5px }
-.event-number,.abbreviation,.tag {
-  font-weight:700; max-width:100%; line-height:1.3; padding:4px 16px 6px;
-  display:flex; align-items:center; justify-content:center; min-height:46px
+.event-number,.abbreviation,.tag,.intro-type {
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  max-width:100%; line-height:1.3; padding:5px 16px
 }
+.event-number,.abbreviation,.tag { min-height:48px }
 .event-number { font-size:29px }
 .abbreviation { font-size:24px; letter-spacing:.4px }
 .tag { margin-left:9px; font-size:21px; gap:9px }
 .event-fields { display:grid; gap:7px }
 .field { display:grid; grid-template-columns:28px minmax(0,1fr); gap:12px; font-size:24px }
-.field .icon { margin-top:4px }
-.dates { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.4em }
+.dates { display:flex; flex-wrap:wrap; align-items:center; column-gap:.4em }
 .date-label { max-width:100% }
 .separator { font-size:.84em }
 .venue { font-size:23px; margin-left:.65em }
 .organizer { font-size:21px; gap:10px; margin-top:12px }
 .organizer>* { min-width:0 }
-.brand-mark {
-  width:1em; height:1em; margin-right:.3em; vertical-align:-.12em;
-  object-fit:contain; border-radius:50%; background:var(--surface-low)
-}
+.event-title,.page-heading h1 { word-break:keep-all }
+.event-title { display:flex }
+.brand-mark { border-radius:50%; background:var(--surface-low) }
 .organizer img { flex:none; object-fit:contain; border-radius:50% }
 
 /* The whole frame clips the right-aligned poster. Only height drives image size. */
@@ -84,7 +88,7 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 .layout-grid h2 { font-size:31px }
 .layout-grid .field { font-size:22px; grid-template-columns:24px minmax(0,1fr); gap:9px }
 .layout-grid .venue,.layout-grid .organizer { font-size:21px }
-.layout-grid .event-number,.layout-grid .abbreviation,.layout-grid .tag { min-height:40px; padding:4px 11px 6px }
+.layout-grid .event-number,.layout-grid .abbreviation,.layout-grid .tag { min-height:42px; padding:5px 11px }
 .layout-grid .event-number { font-size:24px }
 .layout-grid .abbreviation { font-size:21px }
 .layout-grid .tag { font-size:19px; margin-left:0; padding-inline:9px; gap:6px }
@@ -102,7 +106,7 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 }
 
 footer { margin-top:16px }
-.hints { display:grid; grid-template-columns:58px minmax(0,1fr); gap:22px; padding:25px 32px; font-size:25px }
+.hints { display:grid; grid-template-columns:58px minmax(0,1fr); align-items:center; gap:22px; padding:25px 32px; font-size:25px }
 .hints p { white-space:pre-wrap }
 .hints p+p { margin-top:9px }
 .source-note { text-align:center; font-size:20px; margin-top:20px }
@@ -112,15 +116,16 @@ footer { margin-top:16px }
 .page-heading .mark { width:62px; height:62px }
 .page-heading h1 { font-size:57px; margin-top:15px }
 .page-heading .meta { margin-top:20px }
-.section-eyebrow { font-size:29px; font-weight:700 }
+.section-eyebrow { font-size:29px }
 .info-panel,.source-panel { margin-top:12px }
 .summary-copy { display:grid; gap:22px }
-.summary-copy .field { grid-template-columns:54px minmax(0,1fr); gap:16px }
+.summary-copy .field { grid-template-columns:54px minmax(0,1fr); gap:16px; align-items:center }
+.summary-copy .venue { margin-left:0 }
 .field-label { font-size:22px; margin-bottom:3px }
 .detail-organizer { margin:0; font-size:26px; gap:16px }
 .introduction-panel { padding:29px 36px 35px }
 .introduction-label { margin-bottom:18px }
 .introduction-label svg { width:35px }
-.intro-type { font-size:21px; padding:5px 16px 7px }
+.intro-type { font-size:21px; min-height:42px }
 .intro { white-space:pre-wrap; font-size:26px; line-height:1.7 }
 .source-panel { padding:22px 36px; font-size:23px; justify-content:space-between }
