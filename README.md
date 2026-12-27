@@ -1,46 +1,31 @@
 # Google Material You
 
-[furrycons-theme-material-v1.4.0.zip](https://github.com/Higanoneko/FEC-Plugin-Theme-Material/releases/download/v1.4.0/furrycons-theme-material-v1.4.0.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [插件主页](https://github.com/Higanoneko/astrbot_plugin_furrycons)
+[下载主题 v2.0.0](https://github.com/Higanoneko/FEC-Plugin-Theme-Material/releases/download/v2.0.0/furrycons-theme-material-v2.0.0.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [设计指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/docs/authoring.md) · [FurryCons 插件](https://github.com/Higanoneko/astrbot_plugin_furrycons)
 
-列表用蓝色标出展会编号，地点和日期保留在同一卡片内。详情从海报提取主色。切换成深色时，文字和背景沿用同一组色调。
+蓝色列表把编号、日期和地点放进同一张圆角卡片。详情配色随海报变化，灰度或缺失封面沿用主色。默认主色为 `#0b57d0`。
 
 | 展会列表 | 单场详情 |
 | --- | --- |
-| [![列表预览](docs/light-list.png)](docs/light-list.png) | [![详情预览](docs/light-detail.png)](docs/light-detail.png) |
+| [![展会列表](docs/light-list.png)](docs/light-list.png) | [![单场详情](docs/light-detail.png)](docs/light-detail.png) |
 
 [浅色列表](docs/light-list.png) · [浅色详情](docs/light-detail.png) · [深色列表](docs/dark-list.png) · [深色详情](docs/dark-detail.png)
 
-预览均由插件渲染器离线生成，使用示意封面和虚构活动。
+预览使用插件离线生成的示例活动与示意封面。
 
-## 在机器人上使用
+## 安装
 
-FurryCons 插件已内置这款主题。管理员可以在「主题外观」里直接选择它。如需独立跟随此仓库更新，打开「主题仓库」，载入[主题索引](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/themes.yaml)，试览并安装「Google Material You」。也可以下载上方的主题 ZIP 手动导入。
+FurryCons 插件 v0.7.0 已经内置这款设计。机器人管理者可以直接在「快速配置 → 主题」选用，也可以从[商店索引](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/themes.yaml)试览和安装独立版本。手动安装时，请下载上方的主题 ZIP，在「本地主题包」导入。GitHub 自动打包的整个仓库包含文档与图片，无法直接导入。
 
-安装后在管理页选择本地版本，设置全局或当前会话的默认主题。内置副本仍可使用。插件 v0.6.0 起，标题包含主办方，列表将徽标放在标题旁。旧版插件保留单独的主办方行。
+安装独立版本不会切换默认主题。试览满意后，在管理页选择全局或会话默认。支持浅色、深色和紧凑、海报、网格三种排版。
 
-- 主题标识 `material`，版本 `1.4.0`，格式 1，模板数据 2。
-- 兼容插件 `>=0.4.0,<1.0.0`。仓库安装需要 v0.5.0 或更高版本。
-- 紧凑、海报、网格三种列表布局，均支持明暗模式。
-- 默认主色为 `#0b57d0`。详情遇到灰度封面或缺图时，沿用管理页主色。可在管理页关闭随封面取色。
+## 修改外观
 
-## 修改与验证
+[theme/](theme/) 内只有作品声明和 CSS。展会名称、日期、地点、缺图提示、页码、按钮说明和数据来源由插件统一生成。程序补齐缺少主办方的标题，已包含主办方时保留原标题。
 
-独立源码位于 [theme/](theme)。从[开发包](https://github.com/Higanoneko/FEC-Plugin-Theme/releases)解压 `furrycons-theme-kit`，将开发包目录与本仓库目录并排放置。进入开发包目录，使用 Python 3.12 及以上和 uv 执行以下命令。
+[layout.css](theme/layout.css) 控制排版，[material.css](theme/material.css) 处理色面、字级和细节。 用[离线设计器](https://github.com/Higanoneko/FEC-Plugin-Theme/releases/tag/v0.7.0)选择「Google Material You」即可开始修改。发布衍生作品时使用自己的标识和署名。
 
-```sh
-uv sync --locked --no-dev
-uv run --no-dev python -m playwright install chromium
-uv run --no-dev python scripts/theme_dev.py check ../FEC-Plugin-Theme-Material/theme
-uv run --no-dev python scripts/theme_dev.py preview ../FEC-Plugin-Theme-Material/theme previews --mode light --sample-cover "#d75172"
-uv run --no-dev python scripts/theme_dev.py pack ../FEC-Plugin-Theme-Material/theme dist/furrycons-theme-material-v1.4.0.zip
-uv run --no-dev python scripts/theme_dev.py check dist/furrycons-theme-material-v1.4.0.zip
-```
+| 主题 ID | 作品版本 | 主题包格式 | 兼容的插件 |
+| --- | --- | --- | --- |
+| `material` | 2.0.0 | 2 | `>=0.7.0,<1.0.0` |
 
-| 修改内容 | 文件 |
-| --- | --- |
-| 名称、版本、配色与布局 | [theme.json](theme/theme.json) |
-| 列表卡片与详情层级 | [list.html](theme/list.html)、[detail.html](theme/detail.html) |
-| 海报构图 | [_poster.html](theme/_poster.html)、[layout.css](theme/layout.css) |
-| 色彩与形状 | [material.css](theme/material.css) |
-
-改编为自己的主题时，请使用独立的标识、名称和作者。发布更新前提高版本号，确认 ZIP 根目录能直接看到 `theme.json`。详见[主题提交指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/CONTRIBUTING.md)。
+仍在用 v0.4 至 v0.6 系列插件时，请使用[旧主题 v1.4.0](https://github.com/Higanoneko/FEC-Plugin-Theme-Material/releases/tag/v1.4.0)。升级到 v0.7.0 后请改用纯样式包。旧模板不会执行。

@@ -1,4 +1,3 @@
-@font-face { font-family:FurryCons; src:url('https://furrycons.invalid/font.otf') }
 * { box-sizing:border-box }
 body {
   margin:0; padding:28px; font:25px/1.46 FurryCons,sans-serif;
