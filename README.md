@@ -26,7 +26,7 @@
 
 [theme/](theme/) 内只有作品声明和 CSS。展会名称、日期、地点、缺图提示、页码、按钮说明和数据来源由插件统一生成。程序补齐缺少主办方的标题，已包含主办方时保留原标题。
 
-[layout.css](theme/layout.css) 控制排版，[material.css](theme/material.css) 处理色面、字级和细节。用[离线设计器](https://github.com/Higanoneko/FC-Plugin-Theme/releases/tag/v1.0.3)选择「Google Material You」即可开始修改。发布衍生作品时使用自己的标识和署名。
+[layout.css](theme/layout.css) 控制排版，[material.css](theme/material.css) 处理色面、字级和细节。用[离线设计器](https://github.com/Higanoneko/FC-Plugin-Theme/releases/tag/1.0.0)选择「Google Material You」即可开始修改。发布衍生作品时使用自己的标识和署名。
 
 | 主题 ID | 作品版本 | 主题包格式 | 兼容的插件 |
 | --- | --- | --- | --- |
