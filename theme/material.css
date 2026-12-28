@@ -23,7 +23,7 @@ header { background:var(--accent); color:var(--on-primary); border-radius:50px 5
 .note { color:var(--note) }
 .field .icon { color:var(--accent) }
 .dates { font-weight:var(--fec-regular,600) }
-.separator,.venue,.organizer,.source-note,.field-label,.poster-placeholder { color:var(--muted); font-weight:400 }
+.separator,.venue,.organizer,.source-note,.field-label,.time-zone,.poster-placeholder { color:var(--muted); font-weight:400 }
 .organizer img { background:var(--surface-low) }
 .hints,.source-panel { background:var(--primary-container); color:var(--on-primary-container); border-radius:16px 16px 44px 44px }
 .hints .icon { padding:12px; border-radius:50%; color:var(--on-primary); background:var(--accent) }
@@ -32,9 +32,9 @@ header { background:var(--accent); color:var(--on-primary); border-radius:50px 5
 /* The cover controls all detail accents through the same palette. */
 .page-heading .event-number { background:var(--on-primary); color:var(--accent) }
 .page-heading .abbreviation { background:var(--tertiary-container); color:var(--on-tertiary-container) }
-.summary-copy .icon { margin:0; padding:12px; border-radius:18px; background:var(--primary-container); color:var(--on-primary-container) }
+.summary-copy .icon { padding:9px; border-radius:15px; background:var(--primary-container); color:var(--on-primary-container) }
 .summary-copy .field:nth-child(2) .icon { border-radius:50%; background:var(--tertiary-container); color:var(--on-tertiary-container) }
-.detail-organizer { padding-top:20px; border-top:1px solid var(--outline); color:var(--text) }
+.detail-organizer { color:var(--text) }
 .introduction-panel { background:var(--surface-low); border-radius:16px }
 .introduction-label svg { color:var(--accent) }
 .intro-type { border-radius:22px; background:var(--secondary-container); color:var(--on-secondary-container) }

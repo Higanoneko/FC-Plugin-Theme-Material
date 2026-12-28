@@ -30,12 +30,12 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 .page-number strong { font-size:50px }
 
 .event-list { display:grid; gap:9px; grid-template-columns:minmax(0,1fr) }
-.event-card,.event-summary {
+.event-card {
   isolation:isolate; overflow:hidden; position:relative; min-width:0;
   display:flex; align-items:center; padding:24px 32px;
   min-height:278px; --poster-quiet:57%; --poster-mid:66%; --poster-clear:82%
 }
-.card-info,.summary-copy { position:relative; z-index:3; min-width:0; width:58% }
+.card-info { position:relative; z-index:3; min-width:0; width:58% }
 .meta { gap:7px 5px }
 .event-number,.abbreviation,.tag,.intro-type {
   display:flex; align-items:center; justify-content:center; text-align:center;
@@ -44,6 +44,9 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 .event-number,.abbreviation,.tag { min-height:48px }
 .event-number { font-size:29px }
 .abbreviation { font-size:24px; letter-spacing:.4px }
+.meta .label-text { --fec-align:frame }
+.event-number:has(+ .abbreviation) { padding-inline:20px 12px }
+.event-number + .abbreviation { padding-inline:12px 20px }
 .tag { margin-left:9px; font-size:21px; gap:9px }
 .event-fields { display:grid; gap:7px }
 .field { display:grid; grid-template-columns:28px minmax(0,1fr); gap:12px; font-size:24px }
@@ -59,28 +62,28 @@ header { position:relative; overflow:hidden; isolation:isolate; padding:27px 34p
 .organizer img { flex:none; object-fit:contain; border-radius:50% }
 
 /* The whole frame clips the right-aligned poster. Only height drives image size. */
-.poster-frame {
+:where(.event-card) .poster-frame {
   position:absolute; inset:0; z-index:2; container-type:size; overflow:hidden; isolation:isolate; pointer-events:none;
   background:linear-gradient(180deg,var(--poster-edge-top,var(--surface)),var(--poster-edge-middle,var(--surface)) 50%,var(--poster-edge-bottom,var(--surface)));
   mask-image:linear-gradient(90deg,#0000001a 0%,#0000001a var(--poster-quiet),#00000059 var(--poster-mid),#000 var(--poster-clear),#000 100%)
 }
-.poster-image,.poster-blur { display:block; position:absolute; inset:0 0 0 auto; width:auto; height:100%; max-width:none; object-fit:contain }
-.poster-soft-layer {
+:where(.event-card) .poster-image,:where(.event-card) .poster-blur { display:block; position:absolute; inset:0 0 0 auto; width:auto; height:100%; max-width:none; object-fit:contain }
+:where(.event-card) .poster-soft-layer {
   position:absolute; inset:0; --poster-image-width:calc(100cqh * var(--poster-ratio,1));
   background:inherit; filter:blur(18px);
   mask-image:linear-gradient(90deg,#000 max(calc(var(--poster-quiet) - 5%),calc(100% - var(--poster-image-width))),#0000 max(var(--poster-mid),calc(100% - var(--poster-image-width) * .35)))
 }
-.poster-frame.no-poster { left:auto; width:32%; background:none; mask-image:none }
-.poster-placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; font-size:21px }
-.poster-placeholder svg { width:52% }
+:where(.event-card) .poster-frame.no-poster { left:auto; width:32%; background:none; mask-image:none }
+:where(.event-card) .poster-placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; font-size:21px }
+:where(.event-card) .poster-placeholder svg { width:52% }
 
 .layout-poster { gap:16px }
-.layout-poster .event-card,.event-summary { min-height:432px; padding:36px; --poster-quiet:51%; --poster-mid:60%; --poster-clear:76% }
-.layout-poster .card-info,.summary-copy { width:52% }
+.layout-poster .event-card { min-height:432px; padding:36px; --poster-quiet:51%; --poster-mid:60%; --poster-clear:76% }
+.layout-poster .card-info { width:52% }
 .layout-poster h2 { font-size:44px; margin:18px 0 22px }
 .layout-poster .event-fields { gap:17px }
 .layout-poster .organizer { margin-top:22px; font-size:23px }
-.layout-poster .field,.summary-copy .field { font-size:26px }
+.layout-poster .field { font-size:26px }
 .layout-poster .venue,.layout-grid .venue { display:block; margin:3px 0 0 }
 .layout-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
 .layout-grid .event-card { align-items:flex-start; padding:22px; --poster-quiet:63%; --poster-mid:73%; --poster-clear:91% }
@@ -118,11 +121,7 @@ footer { margin-top:16px }
 .page-heading .meta { margin-top:20px }
 .section-eyebrow { font-size:29px }
 .info-panel,.source-panel { margin-top:12px }
-.summary-copy { display:grid; gap:22px }
-.summary-copy .field { grid-template-columns:54px minmax(0,1fr); gap:16px; align-items:center }
-.summary-copy .venue { margin-left:0 }
-.field-label { font-size:22px; margin-bottom:3px }
-.detail-organizer { margin:0; font-size:26px; gap:16px }
+.event-summary { --detail-icon:46px }
 .introduction-panel { padding:29px 36px 35px }
 .introduction-label { margin-bottom:18px }
 .introduction-label svg { width:35px }
