@@ -1,6 +1,8 @@
 # Google Material You
 
-[下载主题 v2.1.1](https://github.com/Higanoneko/FEC-Plugin-Theme-Material/releases/download/v2.1.1/furrycons-theme-material-v2.1.1.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [设计指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/docs/authoring.md) · [FurryCons 插件](https://github.com/Higanoneko/astrbot_plugin_furrycons)
+作者 **Higanoneko**
+
+[下载主题 v2.1.2](https://github.com/Higanoneko/FEC-Plugin-Theme-Material/releases/download/v2.1.2/furrycons-theme-material-v2.1.2.zip) · [主题商店](https://github.com/Higanoneko/FEC-Plugin-Theme) · [设计指南](https://github.com/Higanoneko/FEC-Plugin-Theme/blob/main/docs/authoring.md) · [FurryCons 插件](https://github.com/Higanoneko/astrbot_plugin_furrycons)
 
 蓝色列表把编号、日期和地点放进同一张圆角卡片。组合标签保留两端圆角，编号和缩写按字形居中。详情页展示完整海报，下方接续日程、地点、预估规模和联系方式。详情配色随海报变化，灰度或缺失封面沿用主色。默认蓝色种子为 `#0b57d0`，使用 Material 3 Tonal Spot 生成配色。
 
@@ -24,8 +26,8 @@
 
 [theme/](theme/) 内只有作品声明和 CSS。展会名称、日期、地点、缺图提示、页码、按钮说明和数据来源由插件统一生成。程序补齐缺少主办方的标题，已包含主办方时保留原标题。
 
-[layout.css](theme/layout.css) 控制排版，[material.css](theme/material.css) 处理色面、字级和细节。用[离线设计器](https://github.com/Higanoneko/FEC-Plugin-Theme/releases/tag/v1.0.0)选择「Google Material You」即可开始修改。发布衍生作品时使用自己的标识和署名。
+[layout.css](theme/layout.css) 控制排版，[material.css](theme/material.css) 处理色面、字级和细节。用[离线设计器](https://github.com/Higanoneko/FEC-Plugin-Theme/releases/tag/v1.0.1)选择「Google Material You」即可开始修改。发布衍生作品时使用自己的标识和署名。
 
 | 主题 ID | 作品版本 | 主题包格式 | 兼容的插件 |
 | --- | --- | --- | --- |
-| `material` | 2.1.1 | 2 | `>=0.11.0,<2.0.0` |
+| `material` | 2.1.2 | 2 | `>=0.11.0,<2.0.0` |
